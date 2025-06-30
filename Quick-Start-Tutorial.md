@@ -1,4 +1,3 @@
-# Quick Start Tutorial
 
 This 5-minute tutorial will get you up and running with DotLake Community, ingesting live Polkadot data and exploring it through the web interface.
 
