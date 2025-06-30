@@ -1,4 +1,3 @@
-# Getting Started
 
 This guide will walk you through setting up DotLake Community from scratch, including all prerequisites and your first successful data ingestion.
 
