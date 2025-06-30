@@ -26,7 +26,7 @@ Get up and running in 3 simple steps:
 
 ## 🏗️ Architecture
 
-DotLake combines four powerful components:
+DotLake combines six powerful components:
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -38,7 +38,7 @@ DotLake combines four powerful components:
                                                          ▼
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
 │   React         │    │   PostgreSQL/    │    │   Apache        │
-│   Frontend      │◀───│   MySQL/BigQuery │◀───│   Superset      │
+│   Frontend      │◀───│   MySQL          │◀───│   Superset      │
 │  (Port 3000)    │    │                  │    │  (Port 8088)    │
 └─────────────────┘    └──────────────────┘    └─────────────────┘
 ```
@@ -60,13 +60,13 @@ DotLake combines four powerful components:
 - [Configuration Guide](Configuration-Guide) - Configure your deployment
 - [Quick Start Tutorial](Quick-Start-Tutorial) - 5-minute setup guide
 
-### Usage
+### Usage[TODO]
 - [Architecture Overview](Architecture) - System components and data flow
 - [Live Data Ingestion](Live-Ingestion) - Real-time blockchain monitoring
 - [Historical Data Ingestion](Historical-Ingestion) - Backfilling block ranges
 - [Data Exploration](Data-Exploration) - Using the frontend interface
 
-### Advanced
+### Advanced[TODO]
 - [Development Guide](Development-Guide) - Contributing and development
 - [API Reference](API-Reference) - Complete API documentation
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
