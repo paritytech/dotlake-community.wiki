@@ -1,4 +1,3 @@
-# Configuration Guide
 
 This guide covers all configuration options for DotLake Community, from basic setup to advanced customization.
 
