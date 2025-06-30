@@ -88,7 +88,7 @@ DotLake combines four powerful components:
 | Kusama | - | ✅ Supported | [Kusama Example](Configuration-Examples#kusama) |
 | Polkadot Asset Hub | Polkadot | ✅ Supported | [Asset Hub Example](Configuration-Examples#asset-hub) |
 | Moonbeam | Polkadot | ✅ Supported | [Moonbeam Example](Configuration-Examples#moonbeam) |
-| Custom Parachains | Any | ✅ Supported | [Custom Chain Guide](Custom-Chain-Integration) |
+| Parachains | Any | ✅ Supported | [Custom Chain Guide](Custom-Chain-Integration) |
 
 ## 🚀 Quick Examples
 
@@ -124,14 +124,6 @@ database:
   local:
     enabled: true
 ```
-
-## 🤝 Contributing
-
-We welcome contributions! See our [Development Guide](Development-Guide) for details on:
-- Setting up a development environment
-- Code contribution guidelines
-- Testing procedures
-- Release process
 
 ## 📞 Support
 
