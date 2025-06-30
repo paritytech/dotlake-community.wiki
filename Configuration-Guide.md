@@ -3,11 +3,11 @@ This guide covers all configuration options for DotLake Community, from basic se
 
 ## 📋 Configuration Overview
 
-DotLake uses YAML configuration files to define all aspects of the system. The configuration system supports both legacy and new formats, with the new format providing better validation and structure.
+DotLake uses YAML configuration files to define all aspects of the system. 
 
-## 🆕 New Configuration Format (Recommended)
+## 🆕 Configuration Format
 
-The new configuration format uses Pydantic for validation and provides a cleaner, more intuitive structure:
+The configuration format uses Pydantic for validation and provides a cleaner, more intuitive structure:
 
 ```yaml
 # Chain Configuration
@@ -29,7 +29,6 @@ database:
   local:
     enabled: true
     retain_after_cleanup: false
-    restore_from: null  # Path to backup file if restoring
   
   # Option 2: External database
   external:
@@ -133,7 +132,6 @@ Creates a PostgreSQL container for you.
 |-------|------|----------|---------|-------------|
 | `enabled` | boolean | **Yes** | `false` | Whether to use local database |
 | `retain_after_cleanup` | boolean | No | `false` | Whether to retain database after cleanup |
-| `restore_from` | string | No | `null` | Path to database backup file |
 
 **Example:**
 ```yaml
@@ -141,7 +139,6 @@ database:
   local:
     enabled: true
     retain_after_cleanup: false
-    restore_from: null
 ```
 
 #### External Database (`external`)
@@ -195,47 +192,9 @@ database:
       password: mypassword
 ```
 
-## 📝 Legacy Configuration Format
-
-The legacy format is still supported for backward compatibility:
-
-```yaml
-relay_chain: Polkadot
-chain: PolkadotAssetHub
-wss: wss://polkadot-asset-hub-rpc.polkadot.io
-create_db: true
-retain_db: false
-restore_path: null
-databases:
-  - type: postgres
-    host: 0.0.0.0
-    port: 5432
-    name: dotlake
-    user: username
-    password: password
-ingest_mode: historical
-start_block: 9000000
-end_block: 9076000
-```
-
-**Legacy to New Format Mapping:**
-
-| Legacy Field | New Field | Notes |
-|--------------|-----------|-------|
-| `relay_chain` | `chain.relay_chain` | Same |
-| `chain` | `chain.name` | Same |
-| `wss` | `chain.wss_endpoint` | Same |
-| `create_db` | `database.local.enabled` | Inverted logic |
-| `retain_db` | `database.local.retain_after_cleanup` | Same |
-| `restore_path` | `database.local.restore_from` | Same |
-| `databases` | `database.external` | Restructured |
-| `ingest_mode` | `ingest.mode` | Same |
-| `start_block` | `ingest.block_range.start` | Moved to object |
-| `end_block` | `ingest.block_range.end` | Moved to object |
-
 ## ✅ Configuration Validation
 
-The new configuration system provides comprehensive validation:
+The configuration system provides comprehensive validation:
 
 ### Automatic Validation
 - **Data types**: Ensures correct types for all fields
@@ -278,14 +237,6 @@ This will verify:
 | Kusama | `wss://kusama-rpc.dwellir.com` | Public | Medium |
 | Polkadot Asset Hub | `wss://polkadot-asset-hub-rpc.polkadot.io` | Public | Medium |
 | Moonbeam | `wss://wss.api.moonbeam.network` | Public | Medium |
-
-### Private Endpoints
-
-For production use, consider private RPC providers:
-- **OnFinality**: https://onfinality.io/
-- **Dwellir**: https://dwellir.com/
-- **Parity**: https://www.parity.io/
-- **Self-hosted**: Run your own node
 
 ## 🎯 Configuration Examples
 
@@ -406,34 +357,6 @@ python3 launch_dotlake.py config-prod.yaml
 
 # Testing
 python3 launch_dotlake.py config-test.yaml
-```
-
-### Configuration Inheritance
-
-Create base configurations and extend them:
-
-```yaml
-# base-config.yaml
-chain:
-  relay_chain: Polkadot
-  wss_endpoint: wss://polkadot-rpc.dwellir.com
-
-database:
-  local:
-    enabled: true
-    retain_after_cleanup: false
-
-# prod-config.yaml (extends base)
-chain:
-  name: PolkadotAssetHub
-  wss_endpoint: wss://polkadot-asset-hub-rpc.polkadot.io
-
-ingest:
-  mode: live
-
-database:
-  local:
-    retain_after_cleanup: true
 ```
 
 ## 🚨 Common Configuration Mistakes
